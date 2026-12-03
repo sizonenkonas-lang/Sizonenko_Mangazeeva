@@ -1,0 +1,19 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f4f5f7;
+    color: #172b4d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.welcome {
+    text-align: center;
+    background: #fff;
+    padding: 48px 64px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+.welcome h1 { font-size: 32px; margin-bottom: 12px; }
+.welcome p  { color: #5e6c84; }
