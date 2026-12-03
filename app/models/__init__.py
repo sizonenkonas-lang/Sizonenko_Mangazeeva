@@ -14,8 +14,10 @@ project_members = db.Table(
     db.Column("user_id",    db.Integer, db.ForeignKey("users.id",    ondelete="CASCADE"), primary_key=True),
 )
 
+from flask_login import UserMixin
+# ... импорты из задания 2 ...
 
-class User(db.Model):
+class User(UserMixin, db.Model):   # ← добавить UserMixin
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
