@@ -21,3 +21,7 @@ class UserRepository:
     @staticmethod
     def exists(username: str, email: str) -> bool:
         return User.query.filter((User.username == username) | (User.email == email)).first() is not None
+
+    @staticmethod
+    def get_all():
+        return User.query.all()

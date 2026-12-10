@@ -12,6 +12,7 @@
             <option value="low">Low</option>
         </select>
         <button id="ai-btn" class="btn btn-ai">🤖 ИИ-совет</button>
+        <button id="add-task-btn" class="btn btn-primary" style="display: none;">+ Новая задача</button>
     </div>
 </div>
 
@@ -41,6 +42,7 @@
     </section>
 </div>
 
+<!-- МОДАЛЬНОЕ ОКНО: Совет от ИИ -->
 <div class="modal" id="ai-modal" aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-window">
@@ -51,6 +53,42 @@
         <div class="modal-body">
             <p id="ai-text">Загрузка...</p>
             <small id="ai-meta"></small>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: Создание задачи -->
+<div class="modal" id="add-task-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-window">
+        <header class="modal-head">
+            <h2>Новая задача</h2>
+            <button class="modal-close" data-close-modal>×</button>
+        </header>
+        <div class="modal-body">
+            <form id="create-task-form" style="display: flex; flex-direction: column; gap: 12px;">
+                <label>
+                    <span>Название задачи</span>
+                    <input type="text" name="title" required style="width: 100%; padding: 10px; border: 1px solid #dfe1e6; border-radius: 8px;">
+                </label>
+                <label>
+                    <span>ID Проекта (например, 1)</span>
+                    <input type="number" name="project_id" required value="1" style="width: 100%; padding: 10px; border: 1px solid #dfe1e6; border-radius: 8px;">
+                </label>
+                <label>
+                    <span>ID Исполнителя (например, 4)</span>
+                    <input type="number" name="assignee_id" style="width: 100%; padding: 10px; border: 1px solid #dfe1e6; border-radius: 8px;">
+                </label>
+                <label>
+                    <span>Приоритет</span>
+                    <select name="priority" style="width: 100%; padding: 10px; border: 1px solid #dfe1e6; border-radius: 8px;">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Создать задачу</button>
+            </form>
         </div>
     </div>
 </div>

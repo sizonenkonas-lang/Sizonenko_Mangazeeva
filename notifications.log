@@ -1,1 +1,12 @@
 2026-12-10 16:48:07,569 | [NOTIFY] user=admin | task_id=1 | 'T1' → in_progress
+2026-12-10 17:06:15,020 | [NOTIFY] user=ыыы | task_id=2 | 'срочно' → in_progress
+2026-12-10 17:06:15,976 | [NOTIFY] user=ыыы | task_id=2 | 'срочно' → done
+2026-12-10 17:06:17,581 | [NOTIFY] user=ыыы | task_id=2 | 'срочно' → todo
+2026-12-10 17:06:18,374 | [NOTIFY] user=ыыы | task_id=2 | 'срочно' → in_progress
+2026-12-10 17:06:18,991 | [NOTIFY] user=ыыы | task_id=2 | 'срочно' → done
+2026-12-10 17:06:19,948 | [NOTIFY] user=ыыы | task_id=2 | 'срочно' → todo
+2026-12-10 17:22:20,450 | [NOTIFY] user=sss | task_id=7 | 'vgvgff' → in_progress
+2026-12-10 17:22:21,064 | [NOTIFY] user=sss | task_id=7 | 'vgvgff' → done
+2026-12-10 17:22:21,593 | [NOTIFY] user=sss | task_id=7 | 'vgvgff' → in_progress
+2026-12-10 17:22:23,143 | [NOTIFY] user=sss | task_id=7 | 'vgvgff' → todo
+2026-12-10 17:34:17,890 | [NOTIFY] user=sss | task_id=7 | 'vgvgff' → in_progress

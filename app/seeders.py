@@ -2,6 +2,17 @@ from datetime import datetime, timezone, timedelta
 from app import db
 from app.models import User, Project, Task, Comment
 
+def seed_admin():
+    """Автоматически создает админа, если база пустая."""
+    # Проверяем, есть ли хоть один пользователь с ролью admin
+    if not User.query.filter_by(username="admin").first():
+        admin = User(username="admin", email="admin@crm.local", role="admin")
+        admin.set_password("admin111")
+        db.session.add(admin)
+        db.session.commit()
+        print("✅ Создан администратор по умолчанию (admin / admin123)")
+    else:
+        print("ℹ️ Администратор уже существует в базе.")
 
 def seed_all():
     """Заполнить БД демо-данными. Идемпотентно: если данные есть — пропускает."""
@@ -11,7 +22,7 @@ def seed_all():
 
     # --- Пользователи ---
     admin = User(username="admin", email="admin@crm.local", role="admin")
-    admin.set_password("admin123")
+    admin.set_password("admin111")
 
     managers = [
         User(username="manager_anna",  email="anna@crm.local",  role="manager"),

@@ -14,3 +14,358 @@
 2026-12-10 16:48:07,038 | INFO | app | Приложение запущено
 2026-12-10 16:48:07,936 | INFO | app | Приложение запущено
 2026-12-10 16:48:08,855 | INFO | app | Приложение запущено
+2026-12-10 16:49:44,422 | INFO | app | Приложение запущено
+2026-12-10 16:49:45,339 | INFO | app | Приложение запущено
+2026-12-10 16:49:46,655 | ERROR | app | Unhandled error: 'Flask' object has no attribute 'login_manager'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\routes\__init__.py", line 10, in index
+    if current_user.is_authenticated:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\werkzeug\local.py", line 318, in __get__
+    obj = instance._get_current_object()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\werkzeug\local.py", line 526, in _get_current_object
+    return get_name(local())
+                    ~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask_login\utils.py", line 25, in <lambda>
+    current_user = LocalProxy(lambda: _get_user())
+                                      ~~~~~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask_login\utils.py", line 370, in _get_user
+    current_app.login_manager._load_user()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Flask' object has no attribute 'login_manager'
+2026-12-10 16:51:42,830 | INFO | app | Приложение запущено
+2026-12-10 16:51:43,717 | INFO | app | Приложение запущено
+2026-12-10 16:53:37,983 | INFO | app | Приложение запущено
+2026-12-10 16:53:38,766 | INFO | app | Приложение запущено
+2026-12-10 16:54:46,201 | INFO | app | Приложение запущено
+2026-12-10 16:54:46,947 | INFO | app | Приложение запущено
+2026-12-10 16:54:48,247 | ERROR | app | Unhandled error: 'current_user' is undefined
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\routes\__init__.py", line 12, in login_page
+    return render_template("login.html")
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\login.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\base.html", line 17, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-12-10 16:55:23,913 | INFO | app | Приложение запущено
+2026-12-10 16:55:24,676 | INFO | app | Приложение запущено
+2026-12-10 16:55:25,768 | ERROR | app | Unhandled error: 'current_user' is undefined
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\routes\__init__.py", line 14, in login_page
+    return render_template("login.html")
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\login.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\base.html", line 17, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-12-10 16:55:37,363 | ERROR | app | Unhandled error: 'current_user' is undefined
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\routes\__init__.py", line 14, in login_page
+    return render_template("login.html")
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\login.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\base.html", line 17, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-12-10 16:55:38,835 | ERROR | app | Unhandled error: 'current_user' is undefined
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\routes\__init__.py", line 14, in login_page
+    return render_template("login.html")
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\login.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\base.html", line 17, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-12-10 16:56:39,453 | INFO | app | Приложение запущено
+2026-12-10 16:56:40,213 | INFO | app | Приложение запущено
+2026-12-10 16:56:41,395 | ERROR | app | Unhandled error: 'current_user' is undefined
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\routes\__init__.py", line 14, in login_page
+    return render_template("login.html")
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\login.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\templates\base.html", line 17, in top-level template code
+    {% if current_user.is_authenticated %}
+    ^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+2026-12-10 16:58:00,485 | INFO | app | Приложение запущено
+2026-12-10 16:58:01,221 | INFO | app | Приложение запущено
+2026-12-10 16:58:04,642 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:04:15,804 | INFO | app | Приложение запущено
+2026-12-10 17:04:16,746 | INFO | app | Приложение запущено
+2026-12-10 17:05:35,995 | INFO | app | TASK created | id=1 | 'покурить' | by=ввв
+2026-12-10 17:05:54,994 | INFO | app | TASK created | id=2 | 'срочно' | by=ввв
+2026-12-10 17:06:13,020 | INFO | app | TASK status changed | id=2 | in_progress | by=ыыы
+2026-12-10 17:06:13,975 | INFO | app | TASK status changed | id=2 | done | by=ыыы
+2026-12-10 17:06:15,580 | INFO | app | TASK status changed | id=2 | todo | by=ыыы
+2026-12-10 17:06:16,374 | INFO | app | TASK status changed | id=2 | in_progress | by=ыыы
+2026-12-10 17:06:16,991 | INFO | app | TASK status changed | id=2 | done | by=ыыы
+2026-12-10 17:06:17,948 | INFO | app | TASK status changed | id=2 | todo | by=ыыы
+2026-12-10 17:07:07,332 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:11:13,922 | INFO | app | Приложение запущено
+2026-12-10 17:11:14,633 | INFO | app | Приложение запущено
+2026-12-10 17:13:57,741 | INFO | app | Приложение запущено
+2026-12-10 17:13:58,412 | INFO | app | Приложение запущено
+2026-12-10 17:14:10,896 | INFO | app | LOGIN ok | user=admin | role=manager
+2026-12-10 17:15:22,766 | INFO | app | LOGIN ok | user=admin | role=manager
+2026-12-10 17:16:08,386 | INFO | app | Приложение запущено
+2026-12-10 17:16:16,271 | INFO | app | Приложение запущено
+2026-12-10 17:16:16,937 | INFO | app | Приложение запущено
+2026-12-10 17:18:40,337 | INFO | app | Приложение запущено
+2026-12-10 17:18:58,730 | INFO | app | Приложение запущено
+2026-12-10 17:19:24,375 | INFO | app | Приложение запущено
+2026-12-10 17:19:58,345 | INFO | app | Приложение запущено
+2026-12-10 17:19:59,017 | INFO | app | Приложение запущено
+2026-12-10 17:20:02,855 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:06,433 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:41,513 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:42,833 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:43,320 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:43,496 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:43,632 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:43,768 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:43,912 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:44,048 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:44,169 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:20:44,296 | ERROR | app | Unhandled error: 'NoneType' object has no attribute 'username'
+Traceback (most recent call last):
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\v.mangazeeva\Desktop\Sizonenko_Mangazeeva-main\app\auth.py", line 47, in login
+    current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+                                               ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'username'
+2026-12-10 17:21:38,808 | INFO | app | TASK created | id=6 | 'go home' | by=admin
+2026-12-10 17:22:11,060 | INFO | app | TASK created | id=7 | 'vgvgff' | by=admin
+2026-12-10 17:22:18,449 | INFO | app | TASK status changed | id=7 | in_progress | by=sss
+2026-12-10 17:22:19,063 | INFO | app | TASK status changed | id=7 | done | by=sss
+2026-12-10 17:22:19,593 | INFO | app | TASK status changed | id=7 | in_progress | by=sss
+2026-12-10 17:22:21,143 | INFO | app | TASK status changed | id=7 | todo | by=sss
+2026-12-10 17:23:08,519 | INFO | app | Приложение запущено
+2026-12-10 17:24:30,444 | INFO | app | Приложение запущено
+2026-12-10 17:34:00,550 | INFO | app | Приложение успешно запущено
+2026-12-10 17:34:15,889 | INFO | app | TASK status changed | id=7 | in_progress | by=sss
+2026-12-10 17:35:47,393 | INFO | app | Приложение успешно запущено

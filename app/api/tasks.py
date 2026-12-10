@@ -1,10 +1,10 @@
-from flask import Blueprint, request
-from flask import current_app
-from app.models import Task
+from flask import Blueprint, request, current_app
 from app.utils import get_pagination_params, paginated_response, error_response
 from app.decorators import jwt_required
 from app.repositories.task_repo import TaskRepository
 from app.services.notifier import send_status_notification
+from app.models import Task
+from datetime import datetime
 
 tasks_bp = Blueprint("tasks_api", __name__)
 
@@ -72,6 +72,45 @@ def list_tasks():
     return paginated_response(pagination, serialize_task)
 
 
+@tasks_bp.route("/tasks", methods=["POST"])
+@jwt_required
+def create_task():
+    user = request.current_user
+
+    # Только менеджеры и админы могут создавать задачи
+    if user.role not in ["admin", "manager"]:
+        return error_response("Только менеджеры и админы могут создавать задачи", 403)
+
+    data = request.get_json()
+    if not data or not data.get("title") or not data.get("project_id"):
+        return error_response("Поля title и project_id обязательны", 400)
+
+    try:
+        project_id = int(data["project_id"])
+        assignee_id = int(data.get("assignee_id")) if data.get("assignee_id") else None
+    except ValueError:
+        return error_response("project_id и assignee_id должны быть числами", 400)
+
+    deadline = None
+    if data.get("deadline"):
+        try:
+            deadline = datetime.fromisoformat(data["deadline"])
+        except ValueError:
+            return error_response("Неверный формат даты deadline (нужен ISO)", 400)
+
+    task = TaskRepository.create(
+        title=data["title"],
+        project_id=project_id,
+        assignee_id=assignee_id,
+        priority=data.get("priority", "medium"),
+        deadline=deadline,
+        description=data.get("description")
+    )
+
+    current_app.logger.info(f"TASK created | id={task.id} | {task.title!r} | by={user.username}")
+    return serialize_task(task), 201
+
+
 @tasks_bp.route("/tasks/<int:task_id>/status", methods=["PATCH"])
 @jwt_required
 def update_task_status(task_id):
@@ -98,9 +137,6 @@ def update_task_status(task_id):
 
     # Обновление через репозиторий
     TaskRepository.update_status(task, new_status)
-    current_app.logger.info(
-        f"TASK status changed | task_id={task.id} | {task.title!r} → {new_status} | by={user.username}"
-    )
 
     # 🔔 Фоновое уведомление (НЕ блокирует ответ сервера)
     send_status_notification(
@@ -110,4 +146,5 @@ def update_task_status(task_id):
         user=user.username,
     )
 
+    current_app.logger.info(f"TASK status changed | id={task.id} | {new_status} | by={user.username}")
     return serialize_task(task), 200

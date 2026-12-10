@@ -1,3 +1,4 @@
+// Вспомогательная функция для запросов с JWT-токеном
 function fetchWithAuth(url, options = {}) {
     const token = localStorage.getItem('jwt_token');
     const headers = {
@@ -16,7 +17,6 @@ async function fetchTasks() {
         const response = await fetchWithAuth('/api/tasks?per_page=100');
 
         if (response.status === 401) {
-            // Если токен протух или отсутствует — выкидываем на логин
             localStorage.removeItem('jwt_token');
             window.location.href = '/login';
             return;
@@ -45,7 +45,6 @@ function renderTask(task) {
 }
 
 function paintBoard(tasks) {
-    // Очищаем колонки перед отрисовкой
     document.querySelectorAll('.kanban-cards').forEach(zone => zone.innerHTML = "");
 
     const counters = { todo: 0, in_progress: 0, done: 0 };
@@ -58,7 +57,6 @@ function paintBoard(tasks) {
         }
     });
 
-    // Обновляем счетчики в заголовках колонок
     Object.keys(counters).forEach(k => {
         const el = document.getElementById('count-' + k);
         if (el) el.textContent = counters[k];
@@ -93,12 +91,10 @@ function attachDragHandlers() {
             const newStatus = zone.dataset.dropzone;
             const oldZone = card.parentElement;
 
-            if (!card || zone === oldZone) return; // Если бросили в ту же колонку
+            if (!card || zone === oldZone) return;
 
-            // Оптимистичный UI: сразу двигаем визуально
             zone.appendChild(card);
 
-            // Отправка PATCH-запроса на сервер
             try {
                 const response = await fetchWithAuth(`/api/tasks/${taskId}/status`, {
                     method: 'PATCH',
@@ -106,13 +102,12 @@ function attachDragHandlers() {
                 });
 
                 if (!response.ok) throw new Error('Сервер отклонил');
-
-                fetchTasks(); // Пересчитать счетчики после успеха
+                fetchTasks();
 
             } catch (error) {
                 console.error(error);
                 alert('Ошибка! Не удалось сохранить статус. Карточка возвращена на место.');
-                oldZone.appendChild(card); // Откат при ошибке
+                oldZone.appendChild(card);
             }
         });
     });
@@ -120,7 +115,6 @@ function attachDragHandlers() {
 
 // 4. Инициализация при загрузке страницы
 document.addEventListener('DOMContentLoaded', () => {
-    // Загружаем задачи
     fetchTasks();
 
     // Фильтр по приоритету
@@ -144,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!modal) return;
 
-            // Открываем модалку и показываем загрузку
             modal.classList.add('open');
             text.textContent = 'Анализируем ваши задачи...';
             meta.textContent = '';
@@ -166,11 +159,62 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Закрытие модального окна ИИ
+    // Закрытие модальных окон
     document.querySelectorAll('[data-close-modal]').forEach(el => {
         el.addEventListener('click', () => {
-            const modal = document.getElementById('ai-modal');
-            if (modal) modal.classList.remove('open');
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
         });
     });
+
+    // --- НОВОЕ: Логика создания задач ---
+    const addTaskBtn = document.getElementById('add-task-btn');
+    const addTaskModal = document.getElementById('add-task-modal');
+    const createTaskForm = document.getElementById('create-task-form');
+
+    // Проверяем роль из JWT токена
+    const token = localStorage.getItem('jwt_token');
+    if (token && addTaskBtn) {
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            if (payload.role === 'admin' || payload.role === 'manager') {
+                addTaskBtn.style.display = 'inline-block';
+            }
+        } catch(e) { }
+    }
+
+    // Открытие окна создания
+    if (addTaskBtn) {
+        addTaskBtn.addEventListener('click', () => {
+            if (addTaskModal) addTaskModal.classList.add('open');
+        });
+    }
+
+    // Отправка формы
+    if (createTaskForm) {
+        createTaskForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(createTaskForm);
+            const data = Object.fromEntries(fd);
+
+            if (!data.assignee_id) delete data.assignee_id;
+
+            try {
+                const res = await fetchWithAuth('/api/tasks', {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+
+                if (res.ok) {
+                    addTaskModal.classList.remove('open');
+                    createTaskForm.reset();
+                    fetchTasks(); // Обновляем доску
+                } else {
+                    const err = await res.json();
+                    alert('Ошибка: ' + (err.error || 'Не удалось создать задачу'));
+                }
+            } catch (err) {
+                alert('Ошибка сети при создании задачи');
+            }
+        });
+    }
 });
