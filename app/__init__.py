@@ -28,6 +28,9 @@ def create_app(config_class=Config):
     from app.api.tasks import tasks_bp
     from app.api.projects import projects_bp
 
+    from app.api.ai import ai_bp
+    app.register_blueprint(ai_bp, url_prefix="/api/ai")
+
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(tasks_bp, url_prefix="/api")

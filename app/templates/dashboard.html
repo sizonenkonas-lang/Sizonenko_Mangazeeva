@@ -40,6 +40,20 @@
         <div class="kanban-cards" data-dropzone="done"></div>
     </section>
 </div>
+
+<div class="modal" id="ai-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-window">
+        <header class="modal-head">
+            <h2>🤖 Совет от ИИ</h2>
+            <button class="modal-close" data-close-modal>×</button>
+        </header>
+        <div class="modal-body">
+            <p id="ai-text">Загрузка...</p>
+            <small id="ai-meta"></small>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
