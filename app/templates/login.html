@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Вход — CRM Tasks{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Вход</button>
+        <button class="tab" data-tab="register">Регистрация</button>
+    </div>
+
+    <!-- Форма Входа -->
+    <form id="login-form" class="auth-form active">
+        <h2>Вход в систему</h2>
+        <label>
+            <span>Логин</span>
+            <input type="text" name="username" required autocomplete="username">
+        </label>
+        <label>
+            <span>Пароль</span>
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Войти</button>
+        <p class="form-msg" id="login-msg"></p>
+    </form>
+
+    <!-- Форма Регистрации -->
+    <form id="register-form" class="auth-form">
+        <h2>Создать аккаунт</h2>
+        <label>
+            <span>Логин</span>
+            <input type="text" name="username" required minlength="3" autocomplete="username">
+        </label>
+        <label>
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>
+            <span>Пароль</span>
+            <input type="password" name="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <label>
+            <span>Роль</span>
+            <select name="role">
+                <option value="worker">Исполнитель</option>
+                <option value="manager">Менеджер</option>
+            </select>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+        <p class="form-msg" id="register-msg"></p>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 1. Переключение вкладок
+    document.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab + '-form').classList.add('active');
+        });
+    });
+
+    // 2. Логин (JWT)
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(fd)),
+        });
+        const data = await res.json();
+        const msg = document.getElementById('login-msg');
+
+        if (res.ok) {
+            // Сохраняем JWT токен в браузере
+            localStorage.setItem('jwt_token', data.access_token);
+            window.location.href = '/dashboard';
+        } else {
+            msg.textContent = data.error || 'Ошибка входа';
+            msg.classList.add('error');
+        }
+    });
+
+    // 3. Регистрация
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.fromEntries(fd)),
+        });
+        const data = await res.json();
+        const msg = document.getElementById('register-msg');
+
+        if (res.ok) {
+            msg.textContent = 'Аккаунт создан. Войдите.';
+            msg.classList.remove('error');
+            document.querySelector('[data-tab="login"]').click();
+        } else {
+            msg.textContent = data.error || 'Ошибка регистрации';
+            msg.classList.add('error');
+        }
+    });
+</script>
+{% endblock %}

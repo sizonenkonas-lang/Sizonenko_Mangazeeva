@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Канбан-доска — CRM Tasks{% endblock %}
+
+{% block content %}
+<div class="dashboard-toolbar">
+    <h1>Мои задачи</h1>
+    <div class="filters">
+        <select id="filter-priority">
+            <option value="">Все приоритеты</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+        <button id="ai-btn" class="btn btn-ai">🤖 ИИ-совет</button>
+    </div>
+</div>
+
+<div class="kanban" id="kanban">
+    <section class="kanban-column" data-status="todo">
+        <header>
+            <h2>Todo</h2>
+            <span class="counter" id="count-todo">0</span>
+        </header>
+        <div class="kanban-cards" data-dropzone="todo"></div>
+    </section>
+
+    <section class="kanban-column" data-status="in_progress">
+        <header>
+            <h2>In Progress</h2>
+            <span class="counter" id="count-in_progress">0</span>
+        </header>
+        <div class="kanban-cards" data-dropzone="in_progress"></div>
+    </section>
+
+    <section class="kanban-column" data-status="done">
+        <header>
+            <h2>Done</h2>
+            <span class="counter" id="count-done">0</span>
+        </header>
+        <div class="kanban-cards" data-dropzone="done"></div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/kanban.js') }}"></script>
+{% endblock %}
