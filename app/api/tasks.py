@@ -1,4 +1,5 @@
 from flask import Blueprint, request
+from flask import current_app
 from app.models import Task
 from app.utils import get_pagination_params, paginated_response, error_response
 from app.decorators import jwt_required
@@ -97,6 +98,9 @@ def update_task_status(task_id):
 
     # Обновление через репозиторий
     TaskRepository.update_status(task, new_status)
+    current_app.logger.info(
+        f"TASK status changed | task_id={task.id} | {task.title!r} → {new_status} | by={user.username}"
+    )
 
     # 🔔 Фоновое уведомление (НЕ блокирует ответ сервера)
     send_status_notification(

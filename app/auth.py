@@ -1,5 +1,6 @@
-from flask import Blueprint, request, jsonify, current_app
+from flask import Blueprint, request, jsonify
 from datetime import datetime, timedelta, timezone
+from flask import current_app
 import jwt
 
 from app.repositories.user_repo import UserRepository
@@ -43,6 +44,11 @@ def login():
 
     user = UserRepository.get_by_username(username)
     if not user or not user.check_password(password):
+        current_app.logger.info(f"LOGIN ok | user={user.username} | role={user.role}")
+        return jsonify({"error": "неверный логин или пароль"}), 401
+
+    if not user or not user.check_password(password):
+        current_app.logger.warning(f"LOGIN failed | username={username}")
         return jsonify({"error": "неверный логин или пароль"}), 401
 
     # Генерация JWT
